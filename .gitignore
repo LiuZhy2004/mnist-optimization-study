@@ -1,1 +1,88 @@
+# ==============================
+# Python
+# ==============================
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python 构建文件
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Virtual Environment
+# ==============================
+
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# IDE & Editor
+# ==============================
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+
+.ipynb_checkpoints/
+
+# ==============================
+# Logs & Temporary Files
+# ==============================
+
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ==============================
+# Data & Model
+# ==============================
+
+# 数据集（根据项目需要调整）
 data/
+
+# 模型权重
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# ==============================
+# Operating System
+# ==============================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# ==============================
+# Environment & Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Experiment Outputs
+# ==============================
+
+outputs/
+checkpoints/
+runs/
