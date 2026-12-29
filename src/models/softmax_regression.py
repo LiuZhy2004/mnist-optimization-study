@@ -24,11 +24,21 @@ class SoftmaxRegression:
         logits = self.forward(X)
         #减去最大值防止溢出
         logits = logits - np.max(logits, axis=1, keepdims=True)
-        exp_logits = np.exp(logits)
-        probabilities = exp_logits / np.sum(exp_logits, axis=1, keepdims=True)
+        probabilities = np.exp(logits) / np.sum(np.exp(logits), axis=1, keepdims=True)
         return probabilities
 
     def predict(self, X):
-
         probabilities = self.predict_proba(X)
         return np.argmax(probabilities, axis=1)
+
+    def compute_loss(self, X, y):
+        y = np.asarray(y)
+        logits = self.forward(X)
+        batch_size = logits.shape[0]
+        logits =logits - np.max(logits, axis=1, keepdims=True)
+
+        logsumexp = np.log(np.sum(np.exp(logits), axis=1))
+        correct_logits =logits[np.arange(batch_size), y]
+        losses = logsumexp- correct_logits
+
+        return float(np.mean(losses))

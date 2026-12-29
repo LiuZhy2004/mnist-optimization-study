@@ -29,4 +29,11 @@ assert np.allclose(np.sum(probabilities, axis=1), 1.0)
 assert np.all(probabilities >= 0)
 assert np.all(probabilities <= 1)
 
+loss = model.compute_loss(X, y_train[:5])
+print("初始交叉熵损失:", loss)
+assert np.isscalar(loss)
+assert np.isfinite(loss)
+assert loss >= 0
+
+print("交叉熵损失测试通过！")
 print("模型基础测试全部通过！")
