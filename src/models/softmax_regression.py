@@ -24,7 +24,8 @@ class SoftmaxRegression:
         logits = self.forward(X)
         #减去最大值防止溢出
         logits = logits - np.max(logits, axis=1, keepdims=True)
-        probabilities = np.exp(logits) / np.sum(np.exp(logits), axis=1, keepdims=True)
+        logits = np.exp(logits)
+        probabilities = logits/ np.sum(logits, axis=1, keepdims=True)
         return probabilities
 
     def predict(self, X):
@@ -42,3 +43,19 @@ class SoftmaxRegression:
         losses = logsumexp- correct_logits
 
         return float(np.mean(losses))
+
+    def compute_gradients(self, X, y):
+        X = np.asarray(X, dtype=np.float32)
+        y = np.asarray(y)
+        probabilities = self.predict_proba(X)
+        batch_size = probabilities.shape[0]
+
+        grad = probabilities.copy()
+        #Onehot编码的直接实现
+        grad[np.arange(batch_size), y] -= 1.0
+        grad /= batch_size
+
+        gradW = X.T @ grad
+        gradb = np.sum(grad, axis=0)
+
+        return gradW, gradb
