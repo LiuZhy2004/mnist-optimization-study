@@ -61,14 +61,6 @@ def load_mnist(
     val_size=5000,
     split_seed=42
 ):
-    """
-    加载 MNIST 数据集
-
-    返回：
-        x_train, y_train: 训练集
-        x_val, y_val: 验证集
-        x_test, y_test: 测试集
-    """
 
     data_dir = Path(data_dir)
 
